@@ -1,0 +1,45 @@
+<!DOCTYPE
+ html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>লগইন</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .btn { padding: 12px 24px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <button id="login-btn" class="btn">Google দিয়ে লগইন</button>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyANihHMsti0cuzwYrapq-dzLg2O_EqCbuo",
+            authDomain: "rs-esports-ff.firebaseapp.com",
+            projectId: "rs-esports-ff",
+            storageBucket: "rs-esports-ff.firebasestorage.app",
+            messagingSenderId: "387595483610",
+            appId: "1:387595483610:web:d45d40beedbd3e997b28e3"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+
+        document.getElementById('login-btn').addEventListener('click', () => {
+            signInWithPopup(auth, provider)
+                .then((result) => {
+                    const user = result.user;
+                    alert('স্বাগতম, ' + user.displayName);
+                }).catch((error) => {
+                    console.error(error);
+                    alert('লগইনে সমস্যা হয়েছে।');
+                });
+        });
+    </script>
+</body>
+</html>
